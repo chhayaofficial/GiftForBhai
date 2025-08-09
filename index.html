@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Bhai Dooj</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cookie&family=Norican&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at center, hsl(325, 40%, 12%) 0%, hsl(325, 45%, 8%) 70%);
+            min-height: 100vh;
+            position: relative;
+            
+            
+        }
+
+        /* Festival Typography */
+        .festival-title {
+            font-family: "Norican", cursive;
+            font-size: 9vw;
+            font-weight: bold;
+            background: linear-gradient(135deg, hsl(330, 80%, 65%), hsl(315, 70%, 55%), hsl(300, 75%, 60%));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 30px hsl(330, 80%, 65%, 0.5));
+            animation: glow-pulse 3s ease-in-out infinite;
+            text-align: center;
+        }
+
+        .festival-subtitle {
+            font-size: 8vw;
+            font-family: "Cookie", cursive;
+            font-weight: 300;
+            color: hsl(45, 95%, 70%);
+            filter: drop-shadow(0 0 20px hsl(45, 95%, 70%, 0.7));
+            animation: sparkle 2s ease-in-out infinite;
+            text-align: center;
+            
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 2rem;
+            gap:5vw;
+        }
+
+        .message {
+            color: #fff;
+            font-size: 4.5vw;
+            line-height: 1.6;
+            max-width: 95vw;
+            
+            opacity: 0;
+            animation: fade-in-up 1s ease-out 0.7s forwards;
+        }
+
+        .emojis {
+            display: flex;
+            gap: 1rem;
+            font-size: 5.5vw;
+            opacity: 0;
+            animation: fade-in-up 1s ease-out 1s forwards;
+        }
+
+        .emoji {
+            animation: bounce-gentle 2s ease-in-out infinite;
+            padding:1.5vw;
+            box-shadow:0 0 5px yellow;
+            border-radius: 50%;
+            border:0.1vw solid hsl(330, 80%, 65%, 0.3)
+        }
+
+        .emoji:nth-child(2) { animation-delay: 0.2s; }
+        .emoji:nth-child(3) { animation-delay: 0.4s; }
+        .emoji:nth-child(4) { animation-delay: 0.6s; }
+        .emoji:nth-child(5) { animation-delay: 0.8s; }
+
+        .blessing {
+            color: hsl(45, 95%, 70%);
+            font-weight: 500;
+            opacity: 0;
+            animation: fade-in-up 1s ease-out 1.2s forwards;
+            font-size: 4vw;
+        }
+
+        /* Animated Background Elements */
+        .animated-background {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(135deg, hsl(330, 80%, 65%), hsl(315, 70%, 55%));
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: float-up 8s linear infinite;
+            box-shadow: 0 0 30px hsl(330, 80%, 65%, 0.5);
+            opacity: 0;
+        }
+
+        .glowing-ball {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, hsl(45, 95%, 70%), hsl(35, 90%, 65%));
+            border-radius: 50%;
+            animation: fall-down 6s linear infinite;
+            box-shadow: 0 0 20px hsl(45, 95%, 70%, 0.7);
+            filter: blur(0.5px);
+            opacity: 0;
+        }
+
+        .spark {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: hsl(45, 95%, 70%);
+            border-radius: 50%;
+            animation: twinkle 1.5s ease-in-out infinite;
+            box-shadow: 0 0 20px hsl(45, 95%, 70%, 0.7);
+        }
+
+        .magic-circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 2px solid hsl(330, 80%, 65%, 0.3);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .magic-circle::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border: 2px solid hsl(45, 95%, 70%, 0.2);
+            border-radius: 50%;
+            animation: rotate-reverse 15s linear infinite;
+        }
+        .image{
+          height: 65vw;
+          width:50vw;
+          border-radius: 5vw;
+          box-shadow: 0 0 10px #FFDC086E;
+          background-image: url(https://i.ibb.co/KzjZbtwN/IMG-20250809-WA0032.jpg);
+          background-size:cover;
+          background-position: center;
+          animation: sparkle 5s ease-in-out infinite;
+          border:0.1vw solid yellow;
+        }
+
+        .gradient-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, hsl(330, 85%, 75%, 0.3) 0%, transparent 70%);
+            opacity: 0.2;
+        }
+
+        /* Animations */
+        @keyframes glow-pulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 30px hsl(330, 80%, 65%, 0.5)) brightness(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 40px hsl(330, 85%, 75%, 0.4)) drop-shadow(0 0 80px hsl(315, 70%, 55%, 0.2)) brightness(1.2);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px hsl(45, 95%, 70%, 0.7)) brightness(1);
+            }
+            50% {
+                transform: scale(1.05);
+                filter: drop-shadow(0 0 40px hsl(330, 85%, 75%, 0.4)) brightness(1.3);
+            }
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(50px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fall-down {
+            0% {
+                transform: translateY(-50px) translateX(0) scale(0);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+                transform: translateY(-20px) translateX(0) scale(1);
+            }
+            100% {
+                transform: translateY(100vh) translateX(80px) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce-gentle {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 30px hsl(330, 80%, 65%, 0.5);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 0 40px hsl(330, 80%, 65%, 0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="animated-background" id="animatedBackground">
+        <!-- Magic Circles -->
+        <div class="magic-circle" style="top: 25%; left: 25%; opacity: 0.3;"></div>
+        <div class="magic-circle" style="top: 75%; right: 25%; opacity: 0.2; animation-delay: 5s;"></div>
+        
+        <!-- Gradient Overlay -->
+        <div class="gradient-overlay"></div>
+    </div>
+
+    <div class="main-content">
+        <!-- Main Title -->
+        <h1 class="festival-title">Happy Raksha Bandhan</h1>
+        
+        <!-- Subtitle -->
+        <p class="festival-subtitle">mere pyare Bhaiya</p>
+        
+        <!-- Decorative Elements -->
+        <div class="image"></div>
+        
+        <!-- Message -->
+        <div class="message">
+            <p>Mere pyaare Bhai, Tere jaise bhai par toh sabko naaz ho, Har mushkil mein saath ho, har khushi mein raaz ho, Raksha Bandhan ke is pavitra bandhan mein, Dua hai meri, tu sada khush rahe aur safal ho zindagi mein.</p>
+        </div>
+        
+        <!-- Animated Hearts -->
+        <div class="emojis">
+            <span class="emoji">💖</span>
+            <span class="emoji">✨</span>
+            <span class="emoji">🎉</span>
+            <span class="emoji">✨</span>
+            <span class="emoji">💖</span>
+        </div>
+        
+        <!-- Blessing Text -->
+        <div class="blessing">
+            <p>🙏🏻Tum jiyo hazaron saal... Happy Raksha Bandhan! 🙏🏻</p>
+        </div>
+    </div>
+
+    <script>
+        class BhaiDoojAnimation {
+            constructor() {
+                this.animatedBackground = document.getElementById('animatedBackground');
+                this.particles = [];
+                this.glowingBalls = [];
+                this.sparks = [];
+                
+                this.init();
+            }
+            
+            init() {
+                this.createParticles();
+                this.createGlowingBalls();
+                this.createSparks();
+                this.startAnimationLoop();
+            }
+            
+            createParticles() {
+                for (let i = 0; i < 50; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'floating-particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 8 + 's';
+                    particle.style.animationDuration = (8 + Math.random() * 4) + 's';
+                    this.animatedBackground.appendChild(particle);
+                    this.particles.push(particle);
+                }
+            }
+            
+            createGlowingBalls() {
+                for (let i = 0; i < 15; i++) {
+                    const ball = document.createElement('div');
+                    ball.className = 'glowing-ball';
+                    ball.style.left = Math.random() * 100 + '%';
+                    ball.style.animationDelay = Math.random() * 6 + 's';
+                    ball.style.animationDuration = (6 + Math.random() * 3) + 's';
+                    this.animatedBackground.appendChild(ball);
+                    this.glowingBalls.push(ball);
+                }
+            }
+            
+            createSparks() {
+                for (let i = 0; i < 80; i++) {
+                    const spark = document.createElement('div');
+                    spark.className = 'spark';
+                    spark.style.left = Math.random() * 100 + '%';
+                    spark.style.top = Math.random() * 100 + '%';
+                    spark.style.animationDelay = Math.random() * 3 + 's';
+                    spark.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+                    this.animatedBackground.appendChild(spark);
+                    this.sparks.push(spark);
+                }
+            }
+            
+            startAnimationLoop() {
+                // Continuously regenerate falling balls for infinite effect
+                setInterval(() => {
+                    this.addNewGlowingBall();
+                }, 1000);
+                
+                // Regenerate sparks periodically
+                setInterval(() => {
+                    this.refreshSparks();
+                }, 5000);
+            }
+            
+            addNewGlowingBall() {
+                const ball = document.createElement('div');
+                ball.className = 'glowing-ball';
+                ball.style.left = Math.random() * 100 + '%';
+                ball.style.animationDuration = (6 + Math.random() * 3) + 's';
+                this.animatedBackground.appendChild(ball);
+                
+                // Remove the ball after animation completes
+                setTimeout(() => {
+                    if (ball.parentNode) {
+                        ball.parentNode.removeChild(ball);
+                    }
+                }, 9000);
+            }
+            
+            refreshSparks() {
+                // Remove some old sparks and add new ones for variety
+                this.sparks.slice(0, 20).forEach(spark => {
+                    if (spark.parentNode) {
+                        spark.parentNode.removeChild(spark);
+                    }
+                });
+                
+                for (let i = 0; i < 20; i++) {
+                    const spark = document.createElement('div');
+                    spark.className = 'spark';
+                    spark.style.left = Math.random() * 100 + '%';
+                    spark.style.top = Math.random() * 100 + '%';
+                    spark.style.animationDelay = Math.random() * 3 + 's';
+                    spark.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+                    this.animatedBackground.appendChild(spark);
+                    this.sparks.push(spark);
+                }
+            }
+        }
+        
+        // Initialize the animation when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new BhaiDoojAnimation();
+        });
+        
+        // Add some interactive effects
+        document.addEventListener('click', (e) => {
+            // Create burst effect on click
+            for (let i = 0; i < 5; i++) {
+                const spark = document.createElement('div');
+                spark.className = 'spark';
+                spark.style.left = e.clientX + 'px';
+                spark.style.top = e.clientY + 'px';
+                spark.style.position = 'fixed';
+                spark.style.animationDuration = '0.5s';
+                document.body.appendChild(spark);
+                
+                setTimeout(() => {
+                    if (spark.parentNode) {
+                        spark.parentNode.removeChild(spark);
+                    }
+                }, 500);
+            }
+        });
+    </script>
+</body>
+  </html>
